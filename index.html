@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aishley Bundalian | Web Developer & UI/UX Designer</title>
+  <meta name="description" content="Aishley Lazaro Bundalian — Web Developer, UI/UX Designer Enthusiast & Video Editor based in San Fernando, Pampanga." />
+  <meta name="keywords" content="web developer, UI/UX designer, portfolio, Aishley Bundalian, front-end developer" />
+  <meta property="og:title" content="Aishley Bundalian | Portfolio" />
+  <meta property="og:description" content="Web Developer & UI/UX Designer based in Pampanga, Philippines." />
+  <meta property="og:image" content="images/logo.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="images/logo.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="progress-bar" role="progressbar" aria-label="Page scroll progress"></div>
+
+  <!-- HEADER -->
+  <header role="banner">
+    <a href="index.html" class="nav-logo" aria-label="Aishthetic - Go to home">
+      <img src="images/Logo-Resume.png" alt="Aishthetic logo" />
+    </a>
+    <nav role="navigation" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode">
+        <span class="theme-toggle-icon"><i class="fas fa-moon"></i></span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="home" aria-label="Hero section">
+      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <div class="hero-eyebrow" aria-label="Portfolio 2026">Portfolio 2026</div>
+            <h1 class="hero-name">
+              Aishley Lazaro<strong>Bundalian</strong>
+            </h1>
+            <p class="hero-tagline" aria-live="polite">
+              <span id="typing-text"></span><span class="typing-cursor" aria-hidden="true"></span>
+            </p>
+            <p class="hero-desc">
+              Hello, I'm Aishley — a 3rd year IT student at Holy Angel University with a passion for crafting clean, functional, and aesthetically pleasing digital experiences.
+            </p>
+            <div class="hero-btns">
+              <a href="contact.html" class="btn-primary"><i class="fas fa-paper-plane" aria-hidden="true"></i> Hire Me</a>
+              <a href="projects.html" class="btn-outline"><i class="fas fa-eye" aria-hidden="true"></i> My Projects</a>
+              <a href="contact.html" class="btn-outline"><i class="fas fa-comments" aria-hidden="true"></i> Get in Touch</a>
+              <a href="Aishley Resume.pdf" download class="btn-outline"><i class="fas fa-download" aria-hidden="true"></i> Resume</a>
+            </div>
+            <div class="hero-socials">
+              <a href="https://www.facebook.com/Singketttt/" class="social-icon" aria-label="Facebook" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+              <a href="https://www.linkedin.com/in/aishley-bundalian-733546358/" class="social-icon" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://github.com/aishleeyy" class="social-icon" aria-label="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <div class="hero-img-wrap">
+            <div class="hero-img-ring">
+              <div class="hero-img-inner">
+                <span class="ph" aria-hidden="true">ALB</span>
+              </div>
+            </div>
+            <div class="hero-badge" aria-label="Available for freelance">
+              <div class="dot" aria-hidden="true"></div>
+              Available for freelance
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS -->
+    <section class="featured-projects" aria-label="Featured projects">
+      <div class="container">
+        <div class="text-center reveal">
+          <span class="section-tag">Showcase</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <div class="divider"></div>
+          <p class="section-subtitle">A glimpse of my recent web development and design work.</p>
+        </div>
+        <div class="fp-grid">
+          <article class="fp-card reveal">
+            <div class="fp-thumb">
+              <div class="thumb-ph thumb-g1" ><img src="images/galangdentalcenter.jpg" alt="galangdentalcenter"></div>
+              <div class="fp-overlay" aria-hidden="true"></div>
+              div class="proj-overlay-links">
+                  <a href="https://galangdentalcenter.com/" target="_blank" rel="noopener" aria-label="Live demo of Project One"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            </div>
+            <div class="fp-body">
+              <h3>Galang Dental Center</h3>
+              <p style="text-align: justify;">The Galang Dental Center website is the official online platform of a dental clinic based in San Fernando, Pampanga, designed to provide clear and accessible information about its dental services. Its main purpose is to help patients learn about available treatments, understand the clinic’s approach to dental care, and easily find contact and location details. The website also supports patient engagement by guiding users on how to schedule appointments and make inquiries. It is built using WordPress, allowing for easy content management, updates, and a user-friendly browsing experience.</p>
+              <a href="projects.html" aria-label="View Project One details">View Project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+          <article class="fp-card reveal">
+            <div class="fp-thumb">
+               <div class="thumb-ph thumb-g1" ><img src="images/Payast.jpg" alt="Paya St. Coffee"></div>
+              <div class="fp-overlay" aria-hidden="true"></div>
+              div class="proj-overlay-links">
+                  <a href="https://paya-st-coffee.netlify.app/" target="_blank" rel="noopener" aria-label="Live demo of Project One"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            </div>
+            <div class="fp-body">
+              <h3>Paya St. Coffee</h3>
+              <p>The Paya St. Coffee website is a clean and engaging online menu and storefront for a local café in San Fernando, Pampanga, showcasing its coffee, beverages, and pastries in an easy-to-navigate layout. Its purpose is to introduce the café’s offerings, highlight signature drinks and food items, and invite visitors to explore the menu or contact the business for more information. Functionally, the site displays product listings with prices, has navigation for Home, Menu, Shop, About, and Contact sections, and supports user interaction like viewing items and submitting inquiries. The website is built using HTML, CSS, and JavaScript, giving it a responsive and interactive front-end experience.</p>
+              <a href="projects.html" aria-label="View Project Two details">View Project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+          <article class="fp-card reveal">
+            <div class="fp-thumb">
+              <div class="thumb-ph thumb-g3">03</div>
+              <div class="fp-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="fp-body">
+              <h3>Project Three</h3>
+              <p>A data-driven application using Python backend with Java and MySQL database.</p>
+              <a href="projects.html" aria-label="View Project Three details">View Project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+        </div>
+        <div class="cta-banner reveal" style="margin-top:4rem;">
+          <h2>Interested in Working Together?</h2>
+          <p>I'm always open to discussing new projects and opportunities.</p>
+          <a href="contact.html" class="btn-white"><i class="fas fa-envelope" aria-hidden="true"></i> Get In Touch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo" aria-label="Go to home">
+            <img src="images/Logo-Resume.png"  alt="Aishthetic logo" />
+          </a>
+          <p>Passionate about creating elegant solutions to complex problems. Available for freelance opportunities.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="blog.html">Blog</a></li> 
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <div class="footer-socials">
+            <a href="https://www.linkedin.com/in/aishley-bundalian-733546358/" class="footer-social" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/aishleeyy" class="footer-social" aria-label="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+            <a href="https://www.facebook.com/Singketttt/" class="footer-social" aria-label="Facebook" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 <span>Aishley Bundalian</span>. All rights reserved.</p>
+        <p>Designed &amp; Built by <span>Aishley</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>
+  <script src="js/script.js"></script>
+</body>
+</html>
