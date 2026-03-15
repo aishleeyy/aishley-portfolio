@@ -15,15 +15,56 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Fix hero background for dark mode */
+    .page-hero {
+      background: linear-gradient(135deg, var(--bg) 0%, var(--surface) 100%) !important;
+    }
+    /* CRITICAL: Force contact section always visible — bypass reveal animation */
+    .contact-grid .reveal-left,
+    .contact-grid .reveal-right {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    /* Dark mode: form inputs */
+    [data-theme="dark"] .form-group input,
+    [data-theme="dark"] .form-group textarea {
+      background: var(--bg) !important;
+      color: var(--text-dark) !important;
+      border-color: var(--border) !important;
+    }
+    /* Dark mode: form card */
+    [data-theme="dark"] .form-wrap {
+      background: var(--bg-alt) !important;
+      border-color: var(--border) !important;
+    }
+    /* Dark mode: autofill override */
+    [data-theme="dark"] .form-group input:-webkit-autofill,
+    [data-theme="dark"] .form-group input:-webkit-autofill:hover,
+    [data-theme="dark"] .form-group input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0px 1000px #261B16 inset !important;
+      -webkit-text-fill-color: #F0E6DC !important;
+    }
+    /* Dark mode: contact info text */
+    [data-theme="dark"] .cd-text a,
+    [data-theme="dark"] .cd-text p { color: var(--text-dark) !important; }
+  </style>
 </head>
 <body>
   <div id="progress-bar"></div>
+
   <header role="banner">
-    <a href="index.html" class="nav-logo" aria-label="Aishthetic - Go to home"><img src="images/Logo-Resume.png" alt="Aishthetic logo" /></a>
+    <a href="index.html" class="nav-logo" aria-label="Aishthetic - Go to home">
+      <img src="images/Logo-Resume.png" alt="Aishthetic logo" />
+    </a>
     <nav role="navigation" aria-label="Main navigation">
       <ul>
-        <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
-        <li><a href="projects.html">Projects</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
       </ul>
     </nav>
     <div class="nav-right">
@@ -31,11 +72,17 @@
       <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </header>
+
   <div class="mobile-menu" id="mobile-menu">
-    <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
   </div>
 
   <main>
+    <!-- PAGE HERO -->
     <section class="page-hero" aria-label="Contact page header">
       <div class="container">
         <div class="page-hero-content">
@@ -46,14 +93,20 @@
       </div>
     </section>
 
+    <!-- CONTACT SECTION -->
     <section class="contact-section" aria-label="Contact information and form">
       <div class="container">
         <div class="contact-grid">
-          <div class="reveal-left">
-            <h2 class="contact-info" style="font-family:var(--font-heading);font-size:clamp(1.6rem,3vw,2.3rem);font-weight:700;color:var(--text-dark);margin-bottom:1rem;">Contact <em style="font-style:italic;color:var(--rose-gold)">Information</em></h2>
-            <div class="divider"></div>
-            <p style="font-size:0.96rem;color:var(--text-mid);line-height:1.8;margin-bottom:2rem;">Have a project in mind or want to discuss opportunities? Fill out the form or reach out through any of the contact methods below.</p>
 
+          <!-- LEFT: Info -->
+          <div class="reveal-left">
+            <h2 style="font-family:var(--font-heading);font-size:clamp(1.6rem,3vw,2.3rem);font-weight:700;color:var(--text-dark);margin-bottom:1rem;">
+              Contact <em style="font-style:italic;color:var(--rose-gold)">Information</em>
+            </h2>
+            <div class="divider"></div>
+            <p style="font-size:0.96rem;color:var(--text-mid);line-height:1.8;margin-bottom:2rem;">
+              Have a project in mind or want to discuss opportunities? Fill out the form or reach out through any of the contact methods below.
+            </p>
             <div class="contact-details">
               <div class="contact-detail">
                 <div class="cd-icon" aria-hidden="true"><i class="fas fa-envelope"></i></div>
@@ -77,7 +130,6 @@
                 </div>
               </div>
             </div>
-
             <p class="tech-label" style="margin-bottom:0.8rem;">Follow Me</p>
             <div class="contact-socials">
               <a href="https://www.linkedin.com/in/aishley-bundalian-733546358/" class="cs-icon" aria-label="LinkedIn profile" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
@@ -86,8 +138,9 @@
             </div>
           </div>
 
+          <!-- RIGHT: Form -->
           <div class="form-wrap reveal-right">
-            <form id="contact-form" novalidate aria-label="Contact form">
+            <form id="contact-form" action="https://formspree.io/f/mdawlwlg" method="POST" novalidate aria-label="Contact form">
               <div class="form-row">
                 <div class="form-group">
                   <label for="name">Name</label>
@@ -110,13 +163,16 @@
                 <textarea id="message" name="message" placeholder="Tell me about your project..." required aria-required="true"></textarea>
                 <span class="form-error" id="message-error" role="alert"></span>
               </div>
-              <button type="submit" class="btn-submit"><i class="fas fa-paper-plane" aria-hidden="true"></i> Send Message</button>
+              <button type="submit" class="btn-submit">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i> Send Message
+              </button>
             </form>
-            <div class="form-success" id="form-success" role="status" aria-live="polite">
+            <div class="form-success" id="form-success" role="status" aria-live="polite" style="display:none;">
               <i class="fas fa-check-circle" aria-hidden="true"></i>
-              Thank you! Your message has been sent. I'll get back to you soon. 🌸
+              Thank you! Your message has been sent. I'll get back to you soon.
             </div>
           </div>
+
         </div>
       </div>
     </section>
@@ -130,14 +186,19 @@
           <p>Passionate about creating elegant solutions to complex problems.</p>
         </div>
         <div class="footer-col"><h4>Quick Links</h4><ul>
-          <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
-          <li><a href="projects.html">Projects</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul></div>
-        <div class="footer-col"><h4>Connect</h4><div class="footer-socials">
-          <a href="https://www.linkedin.com/in/aishley-bundalian-733546358/" class="footer-social" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+        <div class="footer-col"><h4>Connect</h4>
+          <div class="footer-socials">
+            <a href="https://www.linkedin.com/in/aishley-bundalian-733546358/" class="footer-social" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
             <a href="https://github.com/aishleeyy" class="footer-social" aria-label="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
             <a href="https://www.facebook.com/Singketttt/" class="footer-social" aria-label="Facebook" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
-        </div></div>
+          </div>
+        </div>
       </div>
       <div class="footer-bottom">
         <p>&copy; 2025 <span>Aishley Bundalian</span>. All rights reserved.</p>
@@ -145,7 +206,67 @@
       </div>
     </div>
   </footer>
+
   <button id="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
   <script src="js/script.js"></script>
+  <script>
+    // Formspree AJAX submit with validation
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+      function showErr(id, msg) {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = msg; el.classList.add('show'); }
+      }
+      function clearErrs() {
+        contactForm.querySelectorAll('.form-error').forEach(e => e.classList.remove('show'));
+      }
+      function setBtnState(btn, loading) {
+        btn.disabled = loading;
+        btn.innerHTML = loading
+          ? '<i class="fas fa-spinner fa-spin"></i> Sending...'
+          : '<i class="fas fa-paper-plane"></i> Send Message';
+      }
+      contactForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        clearErrs();
+        const name    = this.querySelector('#name');
+        const email   = this.querySelector('#email');
+        const subject = this.querySelector('#subject');
+        const message = this.querySelector('#message');
+        const btn     = this.querySelector('.btn-submit');
+        let valid = true;
+        if (!name.value.trim())
+          { showErr('name-error', 'Please enter your name.'); valid = false; }
+        if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value))
+          { showErr('email-error', 'Please enter a valid email address.'); valid = false; }
+        if (!subject.value.trim())
+          { showErr('subject-error', 'Please enter a subject.'); valid = false; }
+        if (!message.value.trim() || message.value.trim().length < 10)
+          { showErr('message-error', 'Message must be at least 10 characters.'); valid = false; }
+        if (!valid) return;
+        setBtnState(btn, true);
+        try {
+          const res = await fetch(contactForm.action, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: new FormData(contactForm)
+          });
+          if (res.ok) {
+            setBtnState(btn, false);
+            contactForm.style.display = 'none';
+            document.getElementById('form-success').style.display = 'block';
+            setTimeout(() => {
+              contactForm.style.display = 'block';
+              document.getElementById('form-success').style.display = 'none';
+              contactForm.reset();
+            }, 4500);
+          } else { throw new Error(); }
+        } catch {
+          setBtnState(btn, false);
+          showErr('message-error', 'Could not send. Please email me directly at aishley3017@gmail.com');
+        }
+      });
+    }
+  </script>
 </body>
 </html>

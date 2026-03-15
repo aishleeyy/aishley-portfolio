@@ -117,20 +117,36 @@ if (typingEl) {
   type();
 }
 
-// ======================== CONTACT FORM VALIDATION ========================
+// ======================== CONTACT FORM — Formspree ========================
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
-  contactForm.addEventListener('submit', function (e) {
+
+  function showError(id, msg) {
+    const el = document.getElementById(id);
+    if (el) { el.textContent = msg; el.classList.add('show'); }
+  }
+
+  function clearErrors() {
+    contactForm.querySelectorAll('.form-error').forEach(el => el.classList.remove('show'));
+  }
+
+  function setSubmitState(btn, loading) {
+    btn.disabled = loading;
+    btn.innerHTML = loading
+      ? '<i class="fas fa-spinner fa-spin"></i> Sending...'
+      : '<i class="fas fa-paper-plane"></i> Send Message';
+  }
+
+  contactForm.addEventListener('submit', async function (e) {
     e.preventDefault();
+    clearErrors();
+
     let valid = true;
-
-    // Clear errors
-    this.querySelectorAll('.form-error').forEach(el => el.classList.remove('show'));
-
-    const name = this.querySelector('#name');
-    const email = this.querySelector('#email');
+    const name    = this.querySelector('#name');
+    const email   = this.querySelector('#email');
     const subject = this.querySelector('#subject');
     const message = this.querySelector('#message');
+    const btn     = this.querySelector('.btn-submit');
 
     if (!name.value.trim()) {
       showError('name-error', 'Please enter your name.'); valid = false;
@@ -145,20 +161,33 @@ if (contactForm) {
       showError('message-error', 'Message must be at least 10 characters.'); valid = false;
     }
 
-    if (valid) {
-      this.style.display = 'none';
-      const success = document.getElementById('form-success');
-      if (success) success.style.display = 'block';
-      setTimeout(() => {
-        this.style.display = 'block';
-        if (success) success.style.display = 'none';
-        this.reset();
-      }, 4500);
+    if (!valid) return;
+
+    setSubmitState(btn, true);
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(contactForm)
+      });
+
+      if (response.ok) {
+        setSubmitState(btn, false);
+        contactForm.style.display = 'none';
+        const success = document.getElementById('form-success');
+        if (success) success.style.display = 'block';
+        setTimeout(() => {
+          contactForm.style.display = 'block';
+          if (success) success.style.display = 'none';
+          contactForm.reset();
+        }, 4500);
+      } else {
+        throw new Error('Server error');
+      }
+    } catch (err) {
+      setSubmitState(btn, false);
+      showError('message-error', 'Failed to send. Please email me directly at aishley3017@gmail.com');
     }
   });
-
-  function showError(id, msg) {
-    const el = document.getElementById(id);
-    if (el) { el.textContent = msg; el.classList.add('show'); }
-  }
 }

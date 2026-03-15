@@ -484,9 +484,10 @@ footer {
 /* ======================== ABOUT PAGE ======================== */
 .page-hero {
   padding: 10rem 0 5rem;
-  background: linear-gradient(135deg, var(--bg) 0%, var(--cream-dark) 100%);
+  background: linear-gradient(135deg, var(--bg) 0%, var(--surface) 100%);
   position: relative; overflow: hidden;
 }
+[data-theme="dark"] .page-hero { background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%); }
 .page-hero-content { max-width: 600px; }
 .page-hero h1 {
   font-family: var(--font-heading); font-size: clamp(2.5rem, 5vw, 4rem);
@@ -610,6 +611,8 @@ footer {
 
 /* ======================== CONTACT PAGE ======================== */
 .contact-section { padding: 6rem 0; background: var(--bg); }
+[data-theme="dark"] .contact-section { background: var(--bg); }
+[data-theme="dark"] .form-wrap { background: var(--bg-alt); border-color: var(--border); }
 .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; align-items: start; }
 .contact-info h2 { font-family: var(--font-heading); font-size: clamp(1.8rem,3vw,2.5rem); font-weight: 700; color: var(--text-dark); margin-bottom: 1rem; }
 .contact-info > p { font-size: 0.96rem; color: var(--text-mid); line-height: 1.8; margin-bottom: 2rem; }
@@ -640,7 +643,26 @@ footer {
   width: 100%; padding: 0.85rem 1.1rem;
   border: 1.5px solid var(--border); border-radius: var(--radius);
   font-family: var(--font-body); font-size: 0.9rem; color: var(--text-dark);
-  background: var(--bg); transition: border-color var(--transition), box-shadow var(--transition); outline: none; resize: none;
+  background: var(--bg); transition: border-color var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition); outline: none; resize: none;
+}
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group textarea {
+  background: var(--bg);
+  color: var(--text-dark);
+  border-color: var(--border);
+}
+.form-group input:-webkit-autofill,
+.form-group input:-webkit-autofill:hover,
+.form-group input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px var(--bg) inset;
+  -webkit-text-fill-color: var(--text-dark);
+  transition: background-color 5000s ease-in-out 0s;
+}
+[data-theme="dark"] .form-group input:-webkit-autofill,
+[data-theme="dark"] .form-group input:-webkit-autofill:hover,
+[data-theme="dark"] .form-group input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px #261B16 inset;
+  -webkit-text-fill-color: #F0E6DC;
 }
 .form-group input:focus, .form-group textarea:focus {
   border-color: var(--rose-gold); box-shadow: 0 0 0 3px rgba(201,149,108,0.14); background: var(--bg-alt);
