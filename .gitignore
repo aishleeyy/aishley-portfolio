@@ -1,3 +1,6 @@
 # Project source archives (large, and contain private DOST code / .env secrets)
 *.zip
 .env
+
+# Netlify CLI local state (created by `netlify deploy`)
+.netlify/
