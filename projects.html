@@ -3,167 +3,429 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects | Aishley Bundalian Portfolio</title>
-  <meta name="description" content="Explore the web development and UI/UX design projects by Aishley Lazaro Bundalian." />
-  <meta name="keywords" content="web development projects, UI/UX design, Aishley Bundalian portfolio projects" />
+  <title>Projects | Aishley Bundalian</title>
+  <meta name="description" content="Web projects by Aishley Bundalian: an event evaluation booth system, a Laravel system upgrade, and client websites." />
   <meta property="og:title" content="Projects | Aishley Bundalian" />
-  <meta property="og:description" content="Web development and design projects by Aishley Bundalian." />
-  <meta property="og:image" content="images/logo.jpg" />
-  <link rel="icon" href="images/logo.jpg" type="image/jpeg" />
+  <meta property="og:description" content="Laravel, Angular, WordPress and front-end projects." />
+  <meta property="og:image" content="images/logo-light.png" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#F1EBE2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#191512" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="images/favicon.png" type="image/png" />
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+      // Vinyl intro: hide the page until js/vinyl.js shows it (4s failsafe if the script fails).
+      try { var seen = parseInt(localStorage.getItem('vinyl-intro-seen'), 10) || 0; if (!sessionStorage.getItem('vinyl-entered') && Date.now() - seen > 2592e6) document.documentElement.classList.add('gate-pending'); } catch (e) {}
+      setTimeout(function () { document.documentElement.classList.remove('gate-pending'); }, 4000);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261127o" />
 </head>
 <body>
-  <div id="progress-bar"></div>
-  <header role="banner">
-    <a href="index.html" class="nav-logo" aria-label="Aishthetic - Go to home"><img src="images/Logo-Resume.png" alt="Aishthetic logo" /></a>
-    <nav role="navigation" aria-label="Main navigation">
-      <ul>
-        <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
-        <li><a href="projects.html" class="active">Projects</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-    <div class="nav-right">
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode"></button>
-      <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Aishley Bundalian, home">
+        <img src="images/logo-mark.png" alt="" width="32" height="34" />
+        <span class="brand-name">Aishley Bundalian</span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary header-cv" href="Aishley_Bundalian_CV.pdf" download="Aishley_Bundalian_CV.pdf"><i class="fas fa-download" aria-hidden="true"></i><span class="header-cv-text"> Resume</span><span class="visually-hidden"> (PDF)</span></a>
+        <a class="icon-btn" href="https://www.linkedin.com/in/aishley-bundalian-733546358/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in new tab)"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+          <i class="fas fa-moon icon-moon" aria-hidden="true"></i><i class="fas fa-sun icon-sun" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
     </div>
   </header>
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
-  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+    <a href="index.html">Home <span>01</span></a>
+    <a href="about.html">About <span>02</span></a>
+    <a href="projects.html" aria-current="page">Projects <span>03</span></a>
+    <a href="contact.html">Contact <span>04</span></a>
+  </nav>
 
-  <main>
-    <section class="page-hero" aria-label="Projects page header">
+  <main id="main" tabindex="-1">
+    <section class="page-head" aria-labelledby="page-title">
       <div class="container">
-        <div class="page-hero-content">
-          <span class="section-tag">My Work</span>
-          <h1>Featured <em style="font-style:italic;color:var(--rose-gold)">Projects</em></h1>
-          <p>A collection of web development and design work showcasing my skills in front-end development, UI/UX design, and creative problem-solving.</p>
-        </div>
+        <p class="eyebrow">Projects</p>
+        <h1 id="page-title">Selected <em>work</em></h1>
+        <p>Client websites and the systems I've worked on during my internship. Internal projects are described in general terms and shown with illustrations rather than screenshots, since they belong to the agency.</p>
       </div>
     </section>
 
-    <section class="projects-section" aria-label="Project list">
+    <div class="project-filter">
       <div class="container">
-        <div class="proj-grid">
+        <div class="filter-bar" role="group" aria-label="Filter projects by technology" data-filter-for="project-list" data-filter-status="project-status" data-noun="projects">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span class="count"></span></button>
+          <button class="chip" type="button" data-filter="laravel" data-label="Laravel" aria-pressed="false">Laravel <span class="count"></span></button>
+          <button class="chip" type="button" data-filter="php" data-label="PHP" aria-pressed="false">PHP <span class="count"></span></button>
+          <button class="chip" type="button" data-filter="angular" data-label="Angular" aria-pressed="false">Angular <span class="count"></span></button>
+          <button class="chip" type="button" data-filter="javascript" data-label="JavaScript" aria-pressed="false">JavaScript <span class="count"></span></button>
+          <button class="chip" type="button" data-filter="mysql" data-label="MySQL" aria-pressed="false">MySQL <span class="count"></span></button>
+          <button class="chip" type="button" data-filter="docker" data-label="Docker" aria-pressed="false">Docker <span class="count"></span></button>
+          <button class="chip" type="button" data-filter="wordpress" data-label="WordPress" aria-pressed="false">WordPress <span class="count"></span></button>
+        </div>
+        <p class="filter-status" id="project-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
 
-          <!-- Project 1 -->
-          <article class="proj-card reveal">
-            <div class="proj-thumb">
-              <div class="thumb-ph thumb-g1" ><img src="images/galangdentalcenter.jpg" alt="galangdentalcenter"></div>
-              <div class="proj-overlay" aria-hidden="true">
-                <div class="proj-overlay-links">
-                  <a href="https://galangdentalcenter.com/" target="_blank" rel="noopener" aria-label="Live demo of Project One"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                </div>
-              </div>
-            </div>
-            <div class="proj-body">
-              <h3>Galang Dental Center</h3>
-              <p style="text-align: justify;">The Galang Dental Center website is the official online platform of a dental clinic based in San Fernando, Pampanga, designed to provide clear and accessible information about its dental services. Its main purpose is to help patients learn about available treatments, understand the clinic’s approach to dental care, and easily find contact and location details. The website also supports patient engagement by guiding users on how to schedule appointments and make inquiries. It is built using WordPress, allowing for easy content management, updates, and a user-friendly browsing experience.</p>
-              <div class="proj-tags">
-                <span class="proj-tag">Wordpress</span>
-              </div>
-            </div>
-          </article>
+    <div class="container" id="project-list">
 
-          <!-- Project 2 -->
-          <article class="proj-card reveal">
-            <div class="proj-thumb">
-              <div class="thumb-ph thumb-g2" ><img src="images/Payast.jpg" alt="Paya Street Coffee"></div>
-              <div class="proj-overlay" aria-hidden="true">
-                <div class="proj-overlay-links">
-                  <a href="https://paya-st-coffee.netlify.app/" target="_blank" rel="noopener" aria-label="Live demo of Project Two"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                  <a href="https://github.com/aishleeyy/Paya-st..git" target="_blank" rel="noopener" aria-label="GitHub repo of Project Two"><i class="fab fa-github"></i> GitHub</a>
-                </div>
-              </div>
-            </div>
-            <div class="proj-body">
-              <h3>Paya Street Coffee</h3>
-              <p style="text-align: justify;">The Paya St. Coffee website is a clean and engaging online menu and storefront for a local café in San Fernando, Pampanga, showcasing its coffee, beverages, and pastries in an easy-to-navigate layout. Its purpose is to introduce the café’s offerings, highlight signature drinks and food items, and invite visitors to explore the menu or contact the business for more information. Functionally, the site displays product listings with prices, has navigation for Home, Menu, Shop, About, and Contact sections, and supports user interaction like viewing items and submitting inquiries. The website is built using HTML, CSS, and JavaScript, giving it a responsive and interactive front-end experience.</p>
-              <div class="proj-tags">
-                <span class="proj-tag">HTML</span><span class="proj-tag">CSS</span><span class="proj-tag">JavaScript</span>
-              </div>
-            </div>
-          </article>
+      <!-- 01 — Event evaluation booth system -->
+      <article class="case" id="event-booth" data-tags="laravel php angular mysql docker" aria-labelledby="event-booth-title">
+        <figure class="case-media">
+          <div class="frame">
+            <svg class="illus" viewBox="0 0 480 300" role="img" aria-labelledby="ill-booth-title">
+              <title id="ill-booth-title">Illustration: a phone showing a booth passport grid, a booth QR code, and an admin chart of booth visitors</title>
+              <rect class="bg" width="480" height="300" />
+              <rect class="panel" x="52" y="26" width="160" height="252" rx="18" />
+              <rect class="soft" x="112" y="36" width="40" height="5" rx="2.5" />
+              <text class="label-strong" x="72" y="66">BOOTH PASSPORT</text>
+              <rect class="accent-soft" x="72" y="80" width="36" height="36" rx="6" />
+              <rect class="accent-soft" x="114" y="80" width="36" height="36" rx="6" />
+              <rect class="accent-soft" x="156" y="80" width="36" height="36" rx="6" />
+              <rect class="accent-soft" x="72" y="122" width="36" height="36" rx="6" />
+              <rect class="panel" x="114" y="122" width="36" height="36" rx="6" stroke-dasharray="4 4" />
+              <rect class="accent-soft" x="156" y="122" width="36" height="36" rx="6" />
+              <rect class="panel" x="72" y="164" width="36" height="36" rx="6" stroke-dasharray="4 4" />
+              <rect class="panel" x="114" y="164" width="36" height="36" rx="6" stroke-dasharray="4 4" />
+              <rect class="panel" x="156" y="164" width="36" height="36" rx="6" stroke-dasharray="4 4" />
+              <path class="accent-stroke" d="M82 98l6 6 10-12M124 98l6 6 10-12M166 98l6 6 10-12M82 140l6 6 10-12M166 140l6 6 10-12" />
+              <rect class="accent" x="72" y="220" width="120" height="34" rx="6" />
+              <text class="on-accent" x="104" y="241">Evaluate</text>
 
-          <!-- Project 3 -->
-          <article class="proj-card reveal">
-            <div class="proj-thumb">
-              <div class="thumb-ph thumb-g3"><img src="images/happy-life.jpg" alt="Happy Bites"></div>
-              <div class="proj-overlay" aria-hidden="true">
-                <div class="proj-overlay-links">
-                  <a href="https://happybites79.wordpress.com/" target="_blank" rel="noopener" aria-label="Live demo of Project Three"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                  
-                </div>
-              </div>
-            </div>
-            <div class="proj-body">
-              <h3>Project Three — Data Management System</h3>
-              <p>A data-driven application using a Python backend with Java integrations and a MySQL database for efficient dynamic content management. Features: role-based access, reporting tools, and CSV data export functionality.</p>
-              <div class="proj-tags">
-                <span class="proj-tag">Python</span><span class="proj-tag">Java</span><span class="proj-tag">MySQL</span>
-              </div>
-            </div>
-          </article>
+              <path class="line" d="M296 112 C 256 112, 250 140, 214 140" stroke-dasharray="5 5" />
+              <rect class="panel" x="296" y="40" width="112" height="112" rx="10" />
+              <g class="ink">
+                <rect x="310" y="54" width="26" height="26" rx="3" /><rect x="368" y="54" width="26" height="26" rx="3" /><rect x="310" y="112" width="26" height="26" rx="3" />
+                <rect x="344" y="58" width="8" height="8" /><rect x="352" y="74" width="8" height="8" /><rect x="344" y="90" width="8" height="8" />
+                <rect x="360" y="98" width="8" height="8" /><rect x="376" y="90" width="8" height="8" /><rect x="384" y="112" width="8" height="8" />
+                <rect x="344" y="120" width="8" height="8" /><rect x="368" y="126" width="8" height="8" /><rect x="352" y="106" width="8" height="8" />
+              </g>
+              <text x="318" y="172">scan at booth</text>
 
-          <!-- Project 4 -->
-          <article class="proj-card reveal">
-            <div class="proj-thumb">
-              <div class="thumb-ph thumb-g4"><img src="images/rs-conference.jpg" alt="Research Conference"></div>
-              <div class="proj-overlay" aria-hidden="true">
-                <div class="proj-overlay-links">
-                  <a href="https://research-conference.netlify.app/" target="_blank" rel="noopener" aria-label="Live demo of Project Four"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                  <a href="https://github.com/aishleeyy/Research-Conference" target="_blank" rel="noopener" aria-label="GitHub repo of Project Four"><i class="fab fa-github"></i> GitHub</a>
-                  
-                </div>
+              <rect class="panel" x="268" y="190" width="180" height="88" rx="10" />
+              <text class="label-strong" x="284" y="212">Booth visitors</text>
+              <rect class="accent" x="284" y="224" width="120" height="8" rx="4" />
+              <rect class="accent" x="284" y="240" width="86" height="8" rx="4" opacity="0.7" />
+              <rect class="accent" x="284" y="256" width="138" height="8" rx="4" opacity="0.45" />
+            </svg>
+          </div>
+          <figcaption>Illustration. Screenshots will be added once publishing is approved.</figcaption>
+        </figure>
+        <div>
+          <p class="case-label"><span class="internal">Internship project · Internal</span><span>2026</span><span>Role: System developer</span></p>
+          <h2 id="event-booth-title">Event Evaluation Booth System</h2>
+          <p class="case-summary">A web system for a regional science and technology exhibit. Visitors register on their phones, scan QR codes at booths to fill a digital passport, and answer the event evaluation. Organizers manage booths, prizes and reports from an admin dashboard.</p>
+          <div class="tags">
+            <span class="tag">Laravel</span><span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">MySQL / SQLite</span><span class="tag">Docker</span><span class="tag">nginx</span>
+          </div>
+          <div class="case-results">
+            <p class="case-results-title">Results</p>
+            <ul>
+              <li>Built end to end as the sole system developer: API, front end, database and deployment</li>
+              <li>Replaced paper booth logs and evaluation sheets with live check-ins and admin reports</li>
+              <li>Ran fully offline on the venue's own network (Docker + HTTPS), so phones could scan QR codes without internet</li>
+              <li>Load-tested with hundreds of simulated participants before going live</li>
+            </ul>
+          </div>
+          <div class="case-details">
+            <details open>
+              <summary>The problem</summary>
+              <div class="detail-body">
+                <p>Booth visits and event evaluations are usually collected on paper, which is slow to tally and gives organizers no live view of attendance. The system had to run on the venue's own network and handle many phones at the same time.</p>
               </div>
-            </div>
-            <div class="proj-body">
-              <h3>Research Conference Website</h3>
-              <p>The Research Conference website serves as an informational platform dedicated to academic and professional research events. It is designed to present essential details about research conferences, such as themes, objectives, and opportunities for participation, making it easier for students, researchers, and professionals to stay informed about scholarly gatherings. The purpose of the site is to support the research community by providing a centralized space where users can learn about conferences, explore research-related activities, and engage with academic events that promote knowledge sharing, collaboration, and professional growth.</p>
-              <div class="proj-tags">
-                <span class="proj-tag">Angular</span><span class="proj-tag">HTML</span><span class="proj-tag">CSS</span>
+            </details>
+            <details>
+              <summary>Key features</summary>
+              <div class="detail-body">
+                <ul>
+                  <li>Participant registration and QR-code booth check-ins that fill a digital passport card</li>
+                  <li>Event evaluation form with required-field validation, rating scales and per-day program selection</li>
+                  <li>Admin dashboard for booths, event days, participants, prizes and prize release</li>
+                  <li>Reports such as unique visitors per booth</li>
+                  <li>QR-authorized admin actions, system pause, and data archive and restore</li>
+                  <li>Manual card entry as a fallback</li>
+                  <li>Load-tested before the event with hundreds of simulated participants</li>
+                </ul>
               </div>
-            </div>
-          </article>
-        </div>  
+            </details>
+            <details>
+              <summary>What I did</summary>
+              <div class="detail-body">
+                <p>I was the system developer. I designed and built the Laravel API, the Angular front end and the database, and set up the Docker-based deployment so the system can run offline on whichever computer hosts the event, with HTTPS so phone cameras can scan codes.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Tech stack</summary>
+              <div class="detail-body">
+                <ul>
+                  <li>Back end: Laravel 13 REST API with Sanctum authentication</li>
+                  <li>Front end: Angular with TypeScript and a QR scanning library</li>
+                  <li>Database: SQLite for single-machine setups, MySQL 8 under Docker</li>
+                  <li>Deployment: Docker Compose, nginx and PHP-FPM on the event's local network</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <p class="case-private"><i class="fas fa-lock" aria-hidden="true"></i> Internal system. No public demo or source code.</p>
+        </div>
+      </article>
 
-        <div class="cta-banner reveal" style="margin-top:4rem;">
-          <h2>Have a Project in Mind?</h2>
-          <p>Let's collaborate and bring your ideas to life.</p>
-          <a href="contact.html" class="btn-white"><i class="fas fa-envelope"></i> Get In Touch</a>
+      <!-- 02 — Vehicle reservation system modernization -->
+      <article class="case" id="vehicle-reservation" data-tags="laravel php javascript mysql" aria-labelledby="vehicle-title">
+        <figure class="case-media">
+          <div class="frame">
+            <svg class="illus" viewBox="0 0 480 300" role="img" aria-labelledby="ill-vehicle-title">
+              <title id="ill-vehicle-title">Illustration: a request moving through review and approval to a printable trip ticket, next to a calendar and an upgraded framework badge</title>
+              <rect class="bg" width="480" height="300" />
+              <text x="24" y="52">reservation workflow</text>
+              <rect class="panel" x="24" y="72" width="92" height="58" rx="8" />
+              <text class="label-strong" x="40" y="105">Request</text>
+              <rect class="panel" x="140" y="72" width="92" height="58" rx="8" />
+              <text class="label-strong" x="161" y="105">Review</text>
+              <rect class="panel" x="256" y="72" width="92" height="58" rx="8" />
+              <text class="label-strong" x="273" y="105">Approve</text>
+              <rect class="accent-soft" x="372" y="72" width="88" height="58" rx="8" />
+              <text class="label-strong" x="383" y="105">Trip ticket</text>
+              <path class="accent-stroke" d="M116 101h18m-6-5 6 5-6 5M232 101h18m-6-5 6 5-6 5M348 101h18m-6-5 6 5-6 5" />
+
+              <rect class="panel" x="24" y="164" width="212" height="112" rx="10" />
+              <text class="label-strong" x="40" y="186">Calendar</text>
+              <g class="soft">
+                <rect x="40" y="198" width="22" height="18" rx="3" /><rect x="66" y="198" width="22" height="18" rx="3" /><rect x="92" y="198" width="22" height="18" rx="3" /><rect x="118" y="198" width="22" height="18" rx="3" /><rect x="144" y="198" width="22" height="18" rx="3" /><rect x="170" y="198" width="22" height="18" rx="3" /><rect x="196" y="198" width="22" height="18" rx="3" />
+                <rect x="40" y="222" width="22" height="18" rx="3" /><rect x="66" y="222" width="22" height="18" rx="3" /><rect x="118" y="222" width="22" height="18" rx="3" /><rect x="144" y="222" width="22" height="18" rx="3" /><rect x="170" y="222" width="22" height="18" rx="3" /><rect x="196" y="222" width="22" height="18" rx="3" />
+                <rect x="40" y="246" width="22" height="18" rx="3" /><rect x="66" y="246" width="22" height="18" rx="3" /><rect x="92" y="246" width="22" height="18" rx="3" /><rect x="118" y="246" width="22" height="18" rx="3" /><rect x="170" y="246" width="22" height="18" rx="3" /><rect x="196" y="246" width="22" height="18" rx="3" />
+              </g>
+              <rect class="accent" x="92" y="222" width="22" height="18" rx="3" />
+              <rect class="accent" x="144" y="246" width="22" height="18" rx="3" opacity="0.6" />
+
+              <path class="panel" d="M260 164h44l16 16v96h-60z" />
+              <path class="line" d="M304 164v16h16" />
+              <text class="label-strong" x="276" y="226">PDF</text>
+              <rect class="soft" x="270" y="240" width="40" height="5" rx="2.5" /><rect class="soft" x="270" y="252" width="30" height="5" rx="2.5" />
+
+              <rect class="accent" x="344" y="172" width="116" height="44" rx="8" />
+              <text class="on-accent" x="360" y="199">Laravel 13</text>
+              <rect class="panel" x="344" y="228" width="116" height="44" rx="8" />
+              <text class="label-strong" x="366" y="255">PHP 8.3+</text>
+            </svg>
+          </div>
+          <figcaption>Illustration. Screenshots will be added once publishing is approved.</figcaption>
+        </figure>
+        <div>
+          <p class="case-label"><span class="internal">Internship project · Internal</span><span>2026</span><span>Role: Upgrade &amp; front end</span></p>
+          <h2 id="vehicle-title">Vehicle Reservation System Upgrade</h2>
+          <p class="case-summary">An existing internal system that staff use to request office vehicles and route each request through approvers. I moved it to current Laravel and PHP versions and redesigned its interface.</p>
+          <div class="tags">
+            <span class="tag">Laravel</span><span class="tag">PHP</span><span class="tag">Blade</span><span class="tag">jQuery</span><span class="tag">Bootstrap</span><span class="tag">MySQL</span>
+          </div>
+          <div class="case-results">
+            <p class="case-results-title">Results</p>
+            <ul>
+              <li>Moved a legacy application to Laravel 13 on PHP 8.3+, back on supported, security-patched versions</li>
+              <li>One consistent, redesigned interface across the system's modules</li>
+              <li>Front-end features broken by the upgrade fixed and working again</li>
+            </ul>
+          </div>
+          <div class="case-details">
+            <details open>
+              <summary>The problem</summary>
+              <div class="detail-body">
+                <p>The system ran on a legacy Laravel and PHP release, which limits security updates and compatibility with current hosting. Its interface had aged with it and was inconsistent between modules.</p>
+              </div>
+            </details>
+            <details>
+              <summary>What I did</summary>
+              <div class="detail-body">
+                <ul>
+                  <li>Upgraded the application from its legacy Laravel/PHP release to Laravel 13 on PHP 8.3+</li>
+                  <li>Redesigned page layouts and made the interface more consistent and general across the system's modules</li>
+                  <li>Fixed front-end behaviour and functionality affected by the upgrade</li>
+                  <li>My scope was the upgrade, the interface and front-end functionality. The back-end business logic was handled by others.</li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary>What the system covers</summary>
+              <div class="detail-body">
+                <ul>
+                  <li>Vehicle reservations with approval routing</li>
+                  <li>Trip tickets and other printable PDF documents</li>
+                  <li>A shared calendar of events and holidays</li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary>Tech stack</summary>
+              <div class="detail-body">
+                <ul>
+                  <li>Laravel 13 on PHP 8.3+</li>
+                  <li>Blade templates with jQuery and Bootstrap</li>
+                  <li>MySQL</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <p class="case-private"><i class="fas fa-lock" aria-hidden="true"></i> Internal system. No public demo or source code.</p>
+        </div>
+      </article>
+
+      <!-- 03 — Galang Dental Center -->
+      <article class="case" id="galang-dental" data-tags="wordpress" aria-labelledby="galang-title">
+        <figure class="case-media">
+          <div class="frame">
+            <img src="images/galangdentalcenter.jpg" alt="Galang Dental Center website homepage" width="1640" height="924" loading="lazy" />
+          </div>
+          <figcaption>galangdentalcenter.com</figcaption>
+        </figure>
+        <div>
+          <p class="case-label"><span>Client website</span><span>WordPress</span></p>
+          <h2 id="galang-title">Galang Dental Center</h2>
+          <p class="case-summary">The official website of a dental clinic in San Fernando, Pampanga. It explains the clinic's services and approach to care, helps patients find contact and location details, and guides them on how to book appointments and send inquiries.</p>
+          <div class="tags"><span class="tag">WordPress</span></div>
+          <div class="case-results">
+            <p class="case-results-title">Results</p>
+            <ul>
+              <li>Live and in use at galangdentalcenter.com</li>
+              <li>Improved accessibility for a better online patient experience</li>
+              <li>Clinic staff can keep information up to date themselves, without a developer</li>
+            </ul>
+          </div>
+          <div class="case-details">
+            <details>
+              <summary>Details</summary>
+              <div class="detail-body">
+                <ul>
+                  <li>Clear service information so patients can learn about available treatments</li>
+                  <li>Contact, location and appointment guidance in one place</li>
+                  <li>Built on WordPress so the clinic can update content without touching code</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <div class="case-links">
+            <a href="https://galangdentalcenter.com/" class="btn btn-ghost" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Visit live site<span class="visually-hidden"> (opens in new tab)</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 — Paya St. Coffee -->
+      <article class="case" id="paya-st" data-tags="javascript" aria-labelledby="paya-title">
+        <figure class="case-media">
+          <div class="frame">
+            <img src="images/paya-st.jpg" alt="Paya St. Coffee website homepage: Your Neighborhood Coffee Haven" width="1280" height="800" loading="lazy" />
+          </div>
+          <figcaption>paya-st-coffee.netlify.app</figcaption>
+        </figure>
+        <div>
+          <p class="case-label"><span>Website</span><span>HTML · CSS · JavaScript</span></p>
+          <h2 id="paya-title">Paya St. Coffee</h2>
+          <p class="case-summary">The website of a local café with branches around Pampanga. Visitors can browse and search the full menu, find the nearest branch with map directions, and check opening hours and contact details.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <div class="case-results">
+            <p class="case-results-title">Results</p>
+            <ul>
+              <li>Live site: customers can search the full menu and get map directions to any branch</li>
+              <li>Fully responsive on phones and desktops, built without a framework</li>
+            </ul>
+          </div>
+          <div class="case-details">
+            <details>
+              <summary>Details</summary>
+              <div class="detail-body">
+                <ul>
+                  <li>Menu grouped into Coffee, Signature Coffee, Non-Coffee and Pastries, with category navigation</li>
+                  <li>Live menu search with a clear button, plus a "show the full menu" toggle</li>
+                  <li>Branch list with "show on map" and Google Maps directions for each location</li>
+                  <li>Opening hours, phone, email and social media links</li>
+                  <li>Responsive front end built without a framework</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <div class="case-links">
+            <a href="https://paya-st-coffee.netlify.app/" class="btn btn-ghost" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live demo<span class="visually-hidden"> (opens in new tab)</span></a>
+            <a href="https://github.com/aishleeyy/Paya-st." class="btn btn-ghost" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Source<span class="visually-hidden"> on GitHub (opens in new tab)</span></a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <section class="section" aria-label="Contact">
+      <div class="container">
+        <div class="cta reveal">
+          <div>
+            <h2>Have a project in mind?</h2>
+            <p>Let's talk about what you're building and how I can help.</p>
+          </div>
+          <a href="contact.html" class="btn"><i class="fas fa-envelope" aria-hidden="true"></i> Get in touch</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer role="contentinfo">
+  <footer class="site-footer">
     <div class="container">
-      <div class="footer-inner">
+      <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="footer-logo"><img src="images/Logo-Resume.png" alt="Aishthetic logo" /></a>
-          <p>Passionate about creating elegant solutions to complex problems.</p>
+          <a href="index.html" aria-label="Aishley Bundalian, home">
+            <img class="logo-light" src="images/logo-light.png" alt="aishthetic" width="88" height="92" loading="lazy" />
+            <img class="logo-dark" src="images/logo-dark.png" alt="aishthetic" width="88" height="92" loading="lazy" />
+          </a>
+          <p>Web developer and fourth-year IT student at Holy Angel University.</p>
         </div>
-        <div class="footer-col"><h4>Quick Links</h4><ul>
-          <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
-          <li><a href="projects.html">Projects</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li>
-        </ul></div>
-        <div class="footer-col"><h4>Connect</h4><div class="footer-socials">
-          <a href="https://www.linkedin.com/in/aishley-bundalian-733546358/" class="footer-social" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
-          <a href="https://github.com/aishleeyy" class="footer-social" aria-label="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
-          <a href="https://www.facebook.com/Singketttt/" class="footer-social" aria-label="Facebook" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
-        </div></div>
+        <div class="footer-col">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:lazaroaishley776@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> lazaroaishley776@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/aishley-bundalian-733546358/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a></li>
+            <li><a href="https://github.com/aishleeyy" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+            <li><a href="https://www.facebook.com/Singketttt/" target="_blank" rel="noopener"><i class="fab fa-facebook-f" aria-hidden="true"></i> Facebook</a></li>
+          </ul>
+        </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2025 <span>Aishley Bundalian</span>. All rights reserved.</p>
-        <p>Designed &amp; Built by <span>Aishley</span></p>
+        <p>&copy; <span data-year>2026</span> Aishley Bundalian</p>
+        <p>Hand-built with HTML, CSS &amp; JavaScript</p>
       </div>
     </div>
   </footer>
-  <button id="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
-  <script src="js/script.js"></script>
+
+  <button id="back-to-top" type="button" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+  <script src="js/script.js?v=20261127o"></script>
+  <script src="js/vinyl.js?v=20261127o"></script>
 </body>
 </html>

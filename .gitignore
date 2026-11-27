@@ -1,0 +1,3 @@
+# Project source archives (large, and contain private DOST code / .env secrets)
+*.zip
+.env

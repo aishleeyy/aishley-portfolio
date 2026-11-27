@@ -1,5 +1,7 @@
-# Aishthetic Portfolio — Setup Instructions
-## by Aishley Lazaro Bundalian
+# Aishthetic Portfolio
+## Aishley Lazaro Bundalian
+
+Static site: plain HTML, CSS and JavaScript. No build step.
 
 ---
 
@@ -7,129 +9,117 @@
 
 ```
 /portfolio
-│── index.html          → Home
-│── about.html          → About
-│── projects.html       → Projects
-│── contact.html        → Contact
-│── blog.html           → Blog listing
-│── blog1.html          → Blog Article 1
-│── blog2.html          → Blog Article 2
-│── css/
-│   └── style.css       → All styles
-│── js/
-│   └── script.js       → All JavaScript
-│── images/             ← PUT ALL IMAGES HERE
-│   ├── logo.jpg        ← YOUR LOGO (required)
-│   ├── project1.jpg
-│   ├── project2.jpg
-│   ├── project3.jpg
-│   ├── project4.jpg
-│   ├── blog1.jpg
-│   ├── blog2.jpg
-│   ├── cert1.jpg       ← FreeCodeCamp logo
-│   ├── cert2.jpg       ← FreeCodeCamp logo
-│   ├── cert3.jpg       ← FreeCodeCamp logo
-│   ├── cert4.jpg       ← Coursera logo
-│   └── profile.jpg     ← Your profile photo
-│── resume.pdf          ← Your resume PDF
+│── index.html          → Home (intro, selected work, experience)
+│── about.html          → About (bio, experience, skills, certifications)
+│── projects.html       → Projects (case studies + technology filter)
+│── contact.html        → Contact (details + Formspree form)
+│── Aishley_Bundalian_CV.pdf → CV download (replace this file to update it)
+│── css/style.css       → All styles (colour tokens at the top, light + dark)
+│── js/script.js        → Theme toggle, mobile menu, filters, contact form
+│── js/vinyl.js         → Vinyl intro screen + music player (see VINYL below)
+│── images/
+│   ├── aish-portrait.jpg  → Profile photo (900x1200 crop of aish.jpeg)
+│   ├── logo-mark.png      → "ai" monogram used in the navbar
+│   ├── logo-light.png     → Full logo for light mode (footer)
+│   ├── logo-dark.png      → Full logo with cream wordmark for dark mode (footer)
+│   ├── favicon.png        → Browser tab icon
+│   ├── Logo-Resume.png    → Original logo (source for the files above)
+│   ├── galangdentalcenter.jpg
+│   └── paya-st.jpg       → Screenshot of the live Paya St. Coffee site
 ```
 
 ---
 
-## STEP 1 — ADD YOUR IMAGES
+## COMMON EDITS
 
-Place all your images inside the `/images/` folder:
-
-- **logo.jpg** → Your "aishthetic" logo (saved from the PDF)
-- **project1–4.jpg** → Screenshots of your projects
-- **blog1–2.jpg** → Blog cover images
-- **cert1–4.jpg** → Certification company logos
-- **profile.jpg** → Your profile photo
-
----
-
-## STEP 2 — ADD YOUR PROFILE PHOTO
-
-In `index.html` and `about.html`, find the placeholder text `ALB` and replace with:
-
-```html
-<img src="images/profile.jpg" alt="Aishley Bundalian profile photo" />
-```
+- **Colours:** change the variables in `:root` (light) and `[data-theme="dark"]`
+  (dark) at the top of `css/style.css`. Keep text/background contrast at 4.5:1 or more.
+- **Header / footer:** each page has its own copy. If you change a link,
+  change it in all four HTML files.
+- **Add a project:** copy an `<article class="case">` block in `projects.html`.
+  Put the technologies in `data-tags` (e.g. `data-tags="laravel php"`) so the
+  filter buttons pick it up. Add a matching row to the work list in `index.html`.
+- **Add a certification:** copy an `<li class="cert">` in `about.html` and set
+  `data-tags` to `dev`, `it`, `design` or `marketing`.
+- **Internal DOST projects:** they're described generally, without names or screenshots,
+  until publishing is approved. Swap the SVG illustration for a screenshot
+  (`<img>` inside `.frame`) once it's allowed.
 
 ---
 
-## STEP 3 — ADD YOUR PROJECT IMAGES
+## THEME
 
-In `index.html` and `projects.html`, find the placeholder divs like:
-```html
-<div class="thumb-ph thumb-g1">01</div>
-```
-Replace with:
-```html
-<img src="images/project1.jpg" alt="Screenshot of Project One" />
-```
+The page's `<head>` has a small inline script that applies the saved theme (or
+the visitor's system setting) before the page draws, so there's no flash. The
+toggle saves the choice in `localStorage` under `theme`.
 
 ---
 
-## STEP 4 — UPDATE YOUR SOCIAL LINKS
+## VINYL (intro + music)
 
-In all files, find `href="#"` on social icons and replace with your actual URLs:
-- LinkedIn: `https://linkedin.com/in/your-username`
-- GitHub: `https://github.com/your-username`
-- Twitter/X: `https://twitter.com/your-username`
-- Facebook: `https://facebook.com/your-profile`
+The intro (a turntable) shows on a visitor's FIRST visit only, then not again
+for 30 days (localStorage `vinyl-intro-seen`). Visitors tap a record to hear
+it, then click the vinyl to open the portfolio (a quick zoom, about 1.5 s).
+"Skip intro" (top-right) or Esc goes straight in without sound. Afterwards a
+small player sits bottom-left on every page: play/pause (click the record),
+change song (list icon), mute, volume. Volume, mute and the chosen song are
+remembered.
+
+To see the intro again while testing: in the browser console run
+`localStorage.removeItem('vinyl-intro-seen'); sessionStorage.clear()` and reload.
+
+SONGS live in the `TRACKS` list at the top of js/vinyl.js:
+- "Linen Days" (ambient pads) and "Lamplight Waltz" (jazz-piano waltz) are
+  original music written as code (the PIECES section of vinyl.js), generated
+  live in the browser: no files, no copyright issues. These are the two
+  records on the intro vinyl.
+- Mia & Sebastian's Theme and My Green Light are YouTube songs marked
+  `intro: false`: they're only in the mini player's song list (list icon).
+  YouTube requires its player to stay visible while it plays, so when one is
+  chosen its video plays in the footer's "Now playing" spot, with a link to the
+  song on YouTube. The YouTube button in the mini player scrolls down to it.
+  Don't hide it: that breaks YouTube's terms.
+- Don't upload MP3s of commercial songs to the site; that isn't licensed.
+
+ADDING YOUR OWN AUDIO FILES (no video, previews on the intro):
+1. Create a folder called `audio` next to index.html and put the MP3 in it,
+   e.g. audio/morning-waltz.mp3 (short lowercase names, no spaces).
+2. In js/vinyl.js, at the end of TRACKS, copy the commented example, remove
+   the // and fill it in:
+     ,{ id: 'morning-waltz', source: 'file', file: 'audio/morning-waltz.mp3',
+        title: 'Morning Waltz', from: 'Piano', artist: 'Composer · Pixabay',
+        label: '#7A4E8C' }
+3. Only use music you're allowed to put online:
+   - Pixabay Music (pixabay.com/music): free for websites, no credit needed.
+   - Free Music Archive / ccMixter: Creative Commons; if the licence says
+     "BY", put the credit in `artist`. Avoid "NC" tracks for job-hunting use
+     if unsure.
+   - Musopen (musopen.org): public-domain recordings of classical pieces.
+   - Your own recording of your own composition, or of a classical piece
+     that's out of copyright. (A cover of a modern song still needs permission.)
+   Keep files small (a 2-4 minute MP3 at 128 kbps is about 2-4 MB); the song
+   loops.
+If a file can't load, the player switches to Linen Days and the browser
+console says which file was missing.
+
+Music keeps playing between pages: js/script.js loads the next page's <main>
+in place instead of reloading ("soft navigation"). Page features (filters,
+skill showcase, contact form, scroll reveal) live in init functions that re-run
+for each new page; if you add a new feature that works on page content, call it
+from `initPage()`. On a file:// preview, links do normal full reloads.
+
+YouTube doesn't work from file://. To test songs locally, serve the folder
+(e.g. `npx serve .`) and open http://localhost.
+
+To see the intro again while testing, open a new tab/window or run
+`sessionStorage.clear()` in the console.
 
 ---
 
-## STEP 5 — ADD YOUR RESUME PDF
+## DEPLOY
 
-Place your resume file as `resume.pdf` in the root `/portfolio` folder.
+Any static host works: drag the folder into Netlify, or push to GitHub and
+enable GitHub Pages (Settings → Pages → Deploy from branch).
 
----
-
-## STEP 6 — DEPLOY
-
-### Option A — GitHub Pages (Free)
-1. Create a GitHub repository
-2. Upload all files keeping the folder structure
-3. Go to Settings → Pages → Deploy from main branch
-4. Your site will be live at: `https://yourusername.github.io/portfolio`
-
-### Option B — Netlify (Free, Easiest)
-1. Go to netlify.com
-2. Drag and drop your entire `/portfolio` folder
-3. Your site is live instantly
-
-### Option C — Vercel (Free)
-1. Go to vercel.com
-2. Import your GitHub repo
-3. Deploy with one click
-
----
-
-## FEATURES INCLUDED ✅
-
-- ✅ 7 HTML pages (index, about, projects, contact, blog, blog1, blog2)
-- ✅ Shared CSS (css/style.css) and JS (js/script.js)
-- ✅ Dark/Light mode toggle (persistent via localStorage)
-- ✅ Sticky navbar with scroll effect
-- ✅ Mobile hamburger menu with animation
-- ✅ Active nav link highlighting
-- ✅ Typing effect on hero tagline
-- ✅ Floating hero image animation
-- ✅ Scroll reveal animations
-- ✅ Reading progress bar on blog articles
-- ✅ Back to top button
-- ✅ Contact form with JS validation
-- ✅ SEO meta tags on all pages
-- ✅ Open Graph tags
-- ✅ Semantic HTML5 (header, nav, main, section, article, footer)
-- ✅ ARIA labels and roles
-- ✅ Alt text for all images
-- ✅ Keyboard navigability and focus states
-- ✅ Certifications with "Show Credential" button
-- ✅ 4 projects with Live Demo + GitHub links
-- ✅ 2 blog articles with full content
-- ✅ Logo in navbar and footer
-- ✅ Resume download button
-- ✅ Rose gold & cream "aishthetic" branding
+Project archives (`*.zip`) are git-ignored on purpose. They contain private
+DOST code and secrets and must never be committed or uploaded.
