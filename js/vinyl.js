@@ -1129,7 +1129,6 @@
       if (done) return;
       done = true;
       set('sessionStorage', 'vinyl-entered', '1');
-      set('localStorage', 'vinyl-intro-seen', String(Date.now()));
       const calm = reduceMotion.matches;
       gate.classList.add('is-entering');
       if (withMusic) {
@@ -1208,10 +1207,9 @@
 
   // ======================== START ========================
   // Storage blocked? Only show the intro on the home page, not on every page.
-  // The intro shows on a visitor's first visit only, then not again for 30 days.
-  const INTRO_DAYS = 30;
-  const seenAt = parseInt(get('localStorage', 'vinyl-intro-seen'), 10) || 0;
-  const entered = get('sessionStorage', 'vinyl-entered') || (Date.now() - seenAt < INTRO_DAYS * 864e5);
+  // The intro shows every time someone opens the site (each new tab/window),
+  // but not again while they move between pages in that visit.
+  const entered = get('sessionStorage', 'vinyl-entered');
   let storageWorks = true;
   try { sessionStorage.setItem('vinyl-test', '1'); sessionStorage.removeItem('vinyl-test'); } catch (e) { storageWorks = false; }
   const onHome = /(^|\/)(index\.html)?$/.test(location.pathname);

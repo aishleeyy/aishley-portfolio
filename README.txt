@@ -57,16 +57,17 @@ toggle saves the choice in `localStorage` under `theme`.
 
 ## VINYL (intro + music)
 
-The intro (a turntable) shows on a visitor's FIRST visit only, then not again
-for 30 days (localStorage `vinyl-intro-seen`). Visitors tap a record to hear
-it, then click the vinyl to open the portfolio (a quick zoom, about 1.5 s).
+The intro (a turntable) shows every time someone opens the site in a new tab
+or window, but not again while they move between pages (sessionStorage
+`vinyl-entered`). Visitors tap a record to hear it, then click the vinyl to
+open the portfolio (a quick zoom, about 1.5 s).
 "Skip intro" (top-right) or Esc goes straight in without sound. Afterwards a
 small player sits bottom-left on every page: play/pause (click the record),
 change song (list icon), mute, volume. Volume, mute and the chosen song are
 remembered.
 
-To see the intro again while testing: in the browser console run
-`localStorage.removeItem('vinyl-intro-seen'); sessionStorage.clear()` and reload.
+To see the intro again while testing: close the tab and open the site again
+(or run `sessionStorage.clear()` in the browser console and reload).
 
 SONGS live in the `TRACKS` list at the top of js/vinyl.js:
 - "Linen Days" (ambient pads) and "Lamplight Waltz" (jazz-piano waltz) are
