@@ -360,7 +360,10 @@ let pageCleanups = initPage(document.getElementById('main') || document);
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   history.replaceState({ y: window.scrollY }, '');
 
-  const pageOf = (url) => (url.pathname.split('/').pop() || 'index.html');
+  // "about.html", "/about" (Netlify pretty URLs) and "/" all map to one page name.
+  const pageOf = (url) => (url.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
+  // A page of this site: ends in .html, or has no file extension at all.
+  const isPage = (url) => { const last = url.pathname.split('/').pop(); return !last.includes('.') || /\.html$/.test(last); };
   let loading = null;
   let shownPage = pageOf(location);
 
@@ -420,7 +423,7 @@ let pageCleanups = initPage(document.getElementById('main') || document);
     const a = e.target.closest('a[href]');
     if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
     const url = new URL(a.href, location.href);
-    if (url.origin !== location.origin || !/(\.html|\/)$/.test(url.pathname)) return;
+    if (url.origin !== location.origin || !isPage(url)) return;
     if (pageOf(url) === pageOf(location) && url.hash) return; // same-page anchor: browser handles it
     e.preventDefault();
     if (pageOf(url) === pageOf(location) && !url.hash) { window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' }); return; }
