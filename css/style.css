@@ -937,3 +937,16 @@ main.page-in { animation: pageIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .case-results li { position: relative; padding-left: 1.4rem; color: var(--ink); font-size: 0.95rem; }
 .case-results li::before { content: '\2713'; position: absolute; left: 0; top: 0; color: var(--moss-ink); font-weight: 600; }
 .section--alt .case-results { background: var(--bg); }
+
+/* Phones: "Skip intro" moves to a pill at the bottom centre (thumb-friendly,
+   always visible, never overlaps the headline or corner browser buttons). */
+@media (max-width: 640px) {
+  .vg-skip {
+    position: fixed; top: auto; right: auto; left: 50%;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    min-height: 44px; padding: 0.55rem 1.2rem;
+    background: var(--surface); box-shadow: var(--shadow);
+  }
+  .vinyl-gate { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } /* room so it never covers the last line */
+}
